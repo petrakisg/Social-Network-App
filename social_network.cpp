@@ -70,12 +70,12 @@ public:
         pq.push({0, start});
 
         while (!pq.empty()) {
-            auto [current_distance, current_user] = pq.top();
+            double current_distance = pq.top().first; string current_user = pq.top().second;
             pq.pop();
 
             if (current_distance > distances[current_user]) continue;
 
-            for (const auto& [weight, neighbor] : adjList[current_user]) {
+            for (const auto& edge : adjList[current_user]) { double weight = edge.first; string neighbor = edge.second;
                 double new_distance = current_distance + weight;
                 if (new_distance < distances[neighbor]) {
                     distances[neighbor] = new_distance;
@@ -103,7 +103,7 @@ public:
         function<void(const string&, unordered_set<string>&)> dfs = [&](const string& user, unordered_set<string>& community) {
             visited.insert(user);
             community.insert(user);
-            for (const auto& [weight, neighbor] : adjList[user]) {
+            for (const auto& edge : adjList[user]) { double weight = edge.first; string neighbor = edge.second;
                 if (weight >= threshold && visited.find(neighbor) == visited.end()) {
                     dfs(neighbor, community);
                 }
@@ -129,19 +129,19 @@ public:
         vector<string> recommendations;
 
         unordered_set<string> direct_friends;
-        for (const auto& [weight, friend_id] : adjList[user_id]) {
+        for (const auto& edge : adjList[user_id]) { string friend_id = edge.second;
             direct_friends.insert(friend_id);
         }
 
-        for (const auto& [weight, friend_id] : adjList[user_id]) {
-            for (const auto& [weight2, mutual_friend] : adjList[friend_id]) {
+        for (const auto& edge : adjList[user_id]) { string friend_id = edge.second;
+            for (const auto& edge2 : adjList[friend_id]) { string mutual_friend = edge2.second;
                 if (mutual_friend != user_id && direct_friends.find(mutual_friend) == direct_friends.end()) {
                     friend_count[mutual_friend]++;
                 }
             }
         }
 
-        for (const auto& [recommendation, count] : friend_count) {
+        for (const auto& pair : friend_count) { string recommendation = pair.first;
             recommendations.push_back(recommendation);
         }
 

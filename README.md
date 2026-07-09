@@ -1,88 +1,82 @@
-# Social-Network
-Social Network Application. A Python based Social Network app using a graphical user interface (GUI) built with tkinter & wxPython versions. The Application supports essential functionalities, such as user managment, connection creation and network analysis based in C++.
+# Social Network App (Graph Algorithms)
 
-### Table of Contents
+![Python](https://img.shields.io/badge/Python-3.x-blue.svg)
+![C++](https://img.shields.io/badge/Language-C++-00599C.svg)
+![wxPython](https://img.shields.io/badge/GUI-wxPython-orange.svg)
 
-- [Installation](#installation)
-    - [Windows](#Windows)
-    - [Linux](#Linux)
-- [Usage](#usage)
-- [How to Use](#how-to-use)
-- [Features](#features)
-- [License](#license)
+> **Academic Context**: This project was developed as an assignment for the **"Data Structures"** course (5th Semester, Fall 2024) at the Department of Informatics and Telecommunications (Dit-Uoi), University of Ioannina.
 
-### Installation
+This repository contains a Social Network Analysis application that demonstrates graph theory concepts. It features a Python backend/GUI and a C++ implementation for computationally intensive graph algorithms.
 
-Getting the Social Network up and running, follow these steps:
+---
 
-1. **Clone the Repository:**
-   
-   Fire up your terminal and run this command:
+## 📖 About the Project
+
+This application visualizes and analyzes social network graphs through multiple interfaces and technologies:
+
+- **Dual GUI Options**: Choose between a `PyQt5`-based interface (`Social Network.py`) or a `wxPython`-based GUI (`social_network_wx.py`) for interactive graph construction and visualization.
+- **Graph Visualization**: Real-time network visualization using `pyvis` for interactive HTML-based graph rendering and `networkx` for structural analysis.
+- **Native C++ Backend**: A high-performance C++ implementation (`social_network.cpp`) of core graph algorithms (shortest path, mutual friends) for computationally intensive operations.
+- **Network Operations**: Add/remove users, create/delete connections, visualize the graph, and run algorithmic analysis on the network.
+
+---
+
+## 📂 Repository Structure
+
+```text
+Social-Network-App/
+├── Social Network.py                   # Main Python application (PyQt5-based)
+├── social_network_wx.py                # Graphical User Interface built with wxPython
+├── social_network.cpp                  # C++ implementation of graph algorithms
+├── requirements.txt                    # Python dependencies (PyQt5, pyvis, faker, etc.)
+└── requirements_wx.txt                 # wxPython specific dependencies
+```
+
+## 📄 File Descriptions
+
+| File | Description |
+| :--- | :--- |
+| **`Social Network.py`** | The main Python script that acts as the entry point for the application. It handles the core logic, data structures for the social graph, and user interactions via a PyQt5 GUI. |
+| **`social_network_wx.py`** | A Graphical User Interface (GUI) implementation using `wxPython`, providing a visual way to construct the network, add friends, and visualize connections. |
+| **`social_network.cpp`** | Native C++ source code implementing core graph algorithms (e.g., shortest path, mutual friends) for high-performance execution. |
+| **`requirements.txt`** | Dependency file listing the required pip packages (like `pyvis`, `faker`, `PyQt5`, `networkx`) needed to run the main application. |
+| **`requirements_wx.txt`** | Dependency file for the wxPython GUI variant (`wxPython`, `pyvis`, `Faker`, `networkx`). |
+
+---
+
+## ⚙️ Setup & Execution
+
+1. **Install Dependencies**: 
+   Ensure you have Python 3.x installed, then install the dependencies via pip:
    ```bash
-   git clone https://github.com/GeorgeTzan/Social-Network.git
+   # For the main PyQt5 version:
+   pip install -r requirements.txt
+
+   # For the wxPython GUI version:
+   pip install -r requirements_wx.txt
+   ```
+2. **Run the Application**:
+   Launch the main Python script from your terminal:
+   ```bash
+   python "Social Network.py"
+   ```
+   Or, if you want to use the wxPython GUI version:
+   ```bash
+   python social_network_wx.py
    ```
 
-2. Navigate to the project directory:
+---
 
-    ```bash
-    cd Social-Network
-    ```
+## 👨‍💻 Author
 
-3. Install the required modules:
-    ```bash
-    pip install -r requirements.txt
-    ```
+This project was developed at the **Department of Informatics and Telecommunications, University of Ioannina (Arta, Greece)**.
 
-4. Compile the .so file:
-    ```bash
-    g++ -shared -fPIC -std=c++17 -I./pybind11/include/ `python3.10 -m pybind11 --includes` social_network.cpp -o social_network.so `python3.10-config --ldflags`
-    ```
-    Make sure you put your installed python version
+- **George Petrakis** (petrakisgeorge@icloud.com)
 
-5. Run the App:
+---
 
-    ```bash
-    python3 Social\ Network.py 
-    ```
+## 📜 License
 
-## Windows
+This project is licensed under the [MIT License](LICENSE).
 
-* **Warning:** 
-This was built in a Linux enviroment. Behaviour in Windows OS is unknown.
-
-Have Visual C++ Build Tools installed & wxPython 
-```bash
-pip install -r requirements_wx.txt 
-pip install -r requirements_tkinter.txt
-```
-## Linux
-```bash
-sudo apt update
-sudo apt install -y libgtk-3-dev libjpeg-dev libpng-dev libfreetype6-dev
-pip install -r requirements_wx.txt 
-pip install -r requirements_tkinter.txt
-```
-
-## Usage
-
-After installing the Social Network App, follow the following instructions on how it works.
-
-## How to use
-
-1. Manage your users.
-2. Manage your connections.
-3. View Network connections either live or offline.
-4. Use Network analysis on your network such as finding the shortest path.
-5. Save your Network (optional)
-
-## Features
-
-- Randomly generated Networks.
-- Save and/or load Networks.
-- Manage your users and their connections.
-- Live view of your Network.
-- Responsive GUI design.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+*University of Ioannina - Department of Informatics and Telecommunications (Arta, Greece)*

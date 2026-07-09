@@ -7,6 +7,8 @@ import datetime
 import webview
 from faker import Faker
 import random
+import social_network_algorithms
+
 
 os.environ["PYWEBVIEW_GUI"] = "qt"
 network_cpp = social_network.SocialNetwork()
