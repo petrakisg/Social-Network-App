@@ -1,11 +1,11 @@
 pyvis==0.3.2
 pywebview==5.3.2
 faker==33.1.0
-requests==2.32.3
+requests==2.33.0
 pyyaml==6.0.2
 ruamel.yaml==0.18.6
 ruamel.yaml.clib==0.2.12
-Pillow==10.4.0
+Pillow==13.0.0
 pybind11==2.13.6
 PyQt5==5.15.11
 PyQt5-Qt5==5.15.2
